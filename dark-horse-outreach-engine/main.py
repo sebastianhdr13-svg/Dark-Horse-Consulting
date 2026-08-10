@@ -119,9 +119,13 @@ def run():
     # 25/keyword was tuned before the tier-1-country/English/faceless/view-
     # floor filters existed; stacking all of today's filters on that search
     # depth zeroed out an entire day's run (345 raw -> 0 qualified), and
-    # 100/keyword still only yielded 5 (1326 raw). 200/keyword widens the
-    # top of the funnel further, at added YouTube API quota cost.
-    raw_candidates, discovery_errors = discover_channels(per_keyword_results=200)
+    # 100/keyword still only yielded 5 (1326 raw). 200/keyword widened the
+    # top of the funnel further, but with the 34-keyword set now in place
+    # (2026-08-10) that pushed a single nightly run's wall-clock time past
+    # 90 minutes and its Claude Code usage past the account's session
+    # limit mid-run. Lowered to 50/keyword to keep a full nightly sweep
+    # reliably finishing inside both budgets.
+    raw_candidates, discovery_errors = discover_channels(per_keyword_results=50)
     errors.extend(discovery_errors)
     print(f"  Found {len(raw_candidates)} raw candidates across {len(config.KEYWORD_NICHE_MAP)} keywords.")
 
