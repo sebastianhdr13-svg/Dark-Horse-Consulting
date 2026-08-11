@@ -140,7 +140,7 @@ MIN_TOP3_VIDEO_VIEWS = 2_000
 MAX_DAYS_SINCE_UPLOAD = 30  # inactivity hard disqualifier
 CONSISTENCY_ACTIVE_WINDOW_DAYS = 14  # full posting-consistency score inside this window
 MIN_ICP_SCORE = 60
-MAX_PROSPECTS_PER_DAY = 50
+MAX_PROSPECTS_PER_DAY = 5  # TEMP: quick test of incremental-checkpoint fix, restore to 50 before tonight's 3am run
 
 # --- Tier-1-market filter (client direction, 2026-08-09): the offer is
 # priced/sold in USD to individuals who can afford a US-style high-ticket
